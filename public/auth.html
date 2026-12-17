@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="Sign in to CareerCompass with Google, GitHub, or your email. Create an account and verify it with a one-time email code.">
+  <title>Sign in — CareerCompass</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23a3e635' stroke-width='4'/%3E%3Cpolygon points='43,21 36,36 21,43 28,28' fill='%23ff6b6b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <div class="auth-shell">
+    <aside class="auth-brand" aria-label="About CareerCompass">
+      <div class="brand-top">
+        <a class="brand-lockup" href="/login" aria-label="CareerCompass">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.7 8.3 13.4 13.4 8.3 15.7 10.6 10.6 15.7 8.3"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>CareerCompass</strong>
+            <small>Student career studio</small>
+          </span>
+        </a>
+        <span class="brand-pill"><span class="brand-pill-dot"></span> Your next step, mapped</span>
+        <div class="brand-copy">
+          <h1>Your next step,<br><em>mapped out.</em></h1>
+          <p>One place to plan your career, practice interviews, and make your resume stronger.</p>
+        </div>
+      </div>
+
+      <ul class="brand-points">
+        <li>
+          <span class="point-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></span>
+          <div><strong>Career chat with sources</strong><span>Ask questions and get answers grounded in your own library.</span></div>
+        </li>
+        <li>
+          <span class="point-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <div><strong>Mock interviews with a full report</strong><span>Answer adaptive questions and get scores, tips, and a practice plan.</span></div>
+        </li>
+        <li>
+          <span class="point-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+          <div><strong>Resume review with fixes</strong><span>See an estimated ATS score, missing keywords, and stronger rewrites.</span></div>
+        </li>
+      </ul>
+
+      <div class="brand-foot">
+        <span class="brand-mail-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <p>Finish a mock interview and get the whole review in your inbox.</p>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-banner" id="authBanner" role="alert" hidden></div>
+
+        <!-- Sign in with password -->
+        <section class="auth-view" id="view-login" data-view="login" hidden>
+          <span class="auth-kicker">Welcome back</span>
+          <h2>Sign in to CareerCompass</h2>
+          <p class="auth-lead">Pick up your practice, your library, and your next steps.</p>
+
+          <div class="oauth-stack">
+            <a class="oauth-btn" data-oauth="google" href="/api/auth/oauth/google">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.1 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.1 5.6l6.2 5.2C37.2 39 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
+              <span>Continue with Google</span>
+            </a>
+            <a class="oauth-btn" data-oauth="github" href="/api/auth/oauth/github">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+              <span>Continue with GitHub</span>
+            </a>
+          </div>
+          <p class="oauth-hint" hidden></p>
+
+          <div class="auth-divider"><span>or sign in with email</span></div>
+
+          <form id="loginForm" class="auth-form" novalidate>
+            <label class="auth-field">
+              <span>Email address</span>
+              <input id="loginEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+            </label>
+            <label class="auth-field">
+              <span class="label-row"><span>Password</span><a class="auth-link" href="/forgot-password" data-goto="forgot">Forgot password?</a></span>
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="200" placeholder="Your password" required>
+            </label>
+            <p class="form-error" id="loginError" role="alert" hidden></p>
+            <button class="auth-submit" id="loginSubmit" type="submit">Sign in</button>
+          </form>
+
+          <button class="auth-alt-link" type="button" data-goto="login-code">Sign in with an email code instead</button>
+          <p class="auth-switch">New to CareerCompass? <a href="/signup" data-goto="signup">Create an account</a></p>
+        </section>
+
+        <!-- Sign in with an email code -->
+        <section class="auth-view" id="view-login-code" data-view="login-code" hidden>
+          <span class="auth-kicker">Password-free sign in</span>
+          <h2>Sign in with an email code</h2>
+          <p class="auth-lead">Enter your account email. We will send a 6-digit code so you can sign in without a password.</p>
+
+          <form id="loginCodeForm" class="auth-form" novalidate>
+            <label class="auth-field">
+              <span>Email address</span>
+              <input id="loginCodeEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+            </label>
+            <p class="form-error" id="loginCodeError" role="alert" hidden></p>
+            <button class="auth-submit" id="loginCodeSubmit" type="submit">Email me a code</button>
+          </form>
+
+          <p class="auth-switch">Prefer your password? <a href="/login" data-goto="login">Sign in with password</a></p>
+          <p class="auth-switch auth-switch-tight">Need an account? <a href="/signup" data-goto="signup">Sign up</a></p>
+        </section>
+
+        <!-- Sign up -->
+        <section class="auth-view" id="view-signup" data-view="signup" hidden>
+          <span class="auth-kicker">Create your account</span>
+          <h2>Start your career studio</h2>
+          <p class="auth-lead">Save your own library, practice interviews, and get the full review by email. We will confirm your email with a 6-digit code.</p>
+
+          <div class="oauth-stack">
+            <a class="oauth-btn" data-oauth="google" href="/api/auth/oauth/google">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.1 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.1 5.6l6.2 5.2C37.2 39 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
+              <span>Sign up with Google</span>
+            </a>
+            <a class="oauth-btn" data-oauth="github" href="/api/auth/oauth/github">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+              <span>Sign up with GitHub</span>
+            </a>
+          </div>
+          <p class="oauth-hint" hidden></p>
+
+          <div class="auth-divider"><span>or sign up with email</span></div>
+
+          <form id="signupForm" class="auth-form" novalidate>
+            <label class="auth-field">
+              <span>Your name</span>
+              <input id="signupName" name="name" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Aisha" required>
+            </label>
+            <label class="auth-field">
+              <span>Email address</span>
+              <input id="signupEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+            </label>
+            <label class="auth-field">
+              <span>Create a password</span>
+              <input id="signupPassword" name="password" type="password" autocomplete="new-password" maxlength="200" placeholder="At least 8 characters" required>
+              <small>Use 8 or more characters. We will email a code to confirm your address.</small>
+            </label>
+            <p class="form-error" id="signupError" role="alert" hidden></p>
+            <button class="auth-submit" id="signupSubmit" type="submit">Send code and create account</button>
+          </form>
+
+          <p class="auth-switch">Already have an account? <a href="/login" data-goto="login">Sign in</a></p>
+        </section>
+
+        <!-- Forgot password -->
+        <section class="auth-view" id="view-forgot" data-view="forgot" hidden>
+          <span class="auth-kicker">Reset your password</span>
+          <h2>Forgot your password?</h2>
+          <p class="auth-lead">Enter your account email. We will send a 6-digit code so you can choose a new password.</p>
+
+          <form id="forgotForm" class="auth-form" novalidate>
+            <label class="auth-field">
+              <span>Email address</span>
+              <input id="forgotEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+            </label>
+            <p class="form-error" id="forgotError" role="alert" hidden></p>
+            <button class="auth-submit" id="forgotSubmit" type="submit">Send reset code</button>
+          </form>
+
+          <p class="auth-switch">Remembered it? <a href="/login" data-goto="login">Back to sign in</a></p>
+          <p class="auth-switch auth-switch-tight">No account yet? <a href="/signup" data-goto="signup">Sign up</a></p>
+        </section>
+
+        <!-- OTP verification (used for signup, login code, and password reset) -->
+        <section class="auth-view" id="view-otp" data-view="otp" hidden>
+          <span class="auth-kicker" id="otpKicker">Check your email</span>
+          <h2 id="otpTitle">Enter your code</h2>
+          <p class="auth-lead" id="otpLead"></p>
+
+          <div class="dev-code" id="devCodeBox" hidden>
+            <span>Local test mode · email is not set up</span>
+            <strong id="devCodeValue"></strong>
+            <small>This code is shown only on this local server. Add RESEND_API_KEY to .env to send real email.</small>
+          </div>
+
+          <form id="otpForm" class="auth-form" novalidate>
+            <label class="auth-field">
+              <span>6-digit code</span>
+              <input id="otpCode" class="otp-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+            </label>
+            <label class="auth-field" id="otpPasswordField" hidden>
+              <span>New password</span>
+              <input id="otpNewPassword" name="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="200" placeholder="At least 8 characters">
+              <small>Use 8 or more characters.</small>
+            </label>
+            <p class="form-error" id="otpError" role="alert" hidden></p>
+            <p class="auth-note" id="otpNote" role="status" hidden></p>
+            <button class="auth-submit" id="otpSubmit" type="submit">Verify code</button>
+          </form>
+
+          <div class="otp-actions">
+            <button class="auth-alt-link" id="resendBtn" type="button">Resend code</button>
+            <button class="auth-alt-link" id="otpChangeBtn" type="button">Use a different email</button>
+          </div>
+        </section>
+
+        <p class="auth-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Your profile and chats stay in this browser. Interview reports are emailed only to your account address.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/auth.js" type="module"></script>
+</body>
+</html>

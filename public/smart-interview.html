@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="Smart Interview is a voice-based mock interview where the AI speaks and you answer by speaking.">
+  <title>Smart Interview — CareerCompass</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23a3e635' stroke-width='4'/%3E%3Cpolygon points='43,21 36,36 21,43 28,28' fill='%23ff6b6b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/coach.css">
+  <style>
+    .smart-only-hide { display: none !important; }
+    body.smart-interview .mode-tabs button[data-mode="chat"],
+    body.smart-interview .mode-tabs button[data-mode="resume"] { display: none; }
+    body.smart-interview .composer-wrap { display: none !important; }
+    body.smart-interview .chat-scroll { display: none !important; }
+    body.smart-interview .library { display: none !important; }
+    body.smart-interview .sidebar-bottom { display: none !important; }
+    .recorder-logo { display: flex; justify-content: center; margin-bottom: 14px; }
+    .recorder-svg { width: 120px; height: 120px; }
+    .recorder-glow { animation: recPulse 2s ease-in-out infinite; transform-origin: center; }
+    .recorder-waves path { animation: wavePulse 1.6s ease-in-out infinite; }
+    .recorder-waves path:nth-child(2) { animation-delay: 0.2s; }
+    .recorder-waves path:nth-child(3) { animation-delay: 0.1s; }
+    .recorder-waves path:nth-child(4) { animation-delay: 0.3s; }
+    @keyframes recPulse { 0%,100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.12); opacity: 0.6; } }
+    @keyframes wavePulse { 0%,100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+    .smart-interview-hero { text-align: center; }
+  </style>
+</head>
+<body class="smart-interview">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+  <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.7 8.3 13.4 13.4 8.3 15.7 10.6 10.6 15.7 8.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l2.5 2.5M13.5 9.5 16 12"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l7-3 8 4 7-3v14l-7 3-8-4-7 3z"/><path d="M8 3v14M16 7v14"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar" aria-label="Student profile">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon"><use href="#i-compass"/></svg></span>
+      <div class="brand-copy">
+        <span class="brand-name">CareerCompass</span>
+        <span class="brand-tag">Student career studio</span>
+      </div>
+      <button class="icon-btn only-mobile-nav sidebar-close" id="sidebarCloseBtn" type="button" aria-label="Close profile panel">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="account-strip" id="accountStrip" hidden>
+      <span class="account-avatar" id="accountAvatar" aria-hidden="true"></span>
+      <div class="account-copy">
+        <strong id="accountName">Your account</strong>
+        <span id="accountEmail"></span>
+      </div>
+      <button class="account-logout" id="logoutBtn" type="button" aria-label="Sign out" title="Sign out">
+        <svg class="icon"><use href="#i-logout"/></svg>
+      </button>
+    </div>
+
+    <section class="profile-card">
+      <span class="eyebrow light">Your profile</span>
+      <h2 class="profile-title">Advice that fits <em>you.</em></h2>
+      <p class="profile-copy">A few details help the guide give examples and next steps for your situation.</p>
+
+      <form id="profileForm" class="profile-form" autocomplete="off">
+        <label class="field">
+          <span>Name <small>optional</small></span>
+          <input id="profileName" name="name" type="text" maxlength="80" placeholder="e.g. Aisha">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Field of study</span>
+            <input id="profileField" name="field" type="text" maxlength="120" placeholder="e.g. Computer Science">
+          </label>
+          <label class="field">
+            <span>Year</span>
+            <select id="profileYear" name="year">
+              <option value="">Select</option>
+              <option>High school</option>
+              <option>1st year</option>
+              <option>2nd year</option>
+              <option>3rd year</option>
+              <option>Final year</option>
+              <option>Master's</option>
+              <option>PhD</option>
+              <option>Recent graduate</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Target role or direction</span>
+          <input id="profileTargetRole" name="targetRole" type="text" maxlength="160" placeholder="e.g. Data analyst internship">
+        </label>
+        <label class="field">
+          <span>Interests &amp; constraints</span>
+          <textarea id="profileInterests" name="interests" rows="3" maxlength="400" placeholder="e.g. I like solving problems, prefer remote work, can relocate after graduation."></textarea>
+        </label>
+      </form>
+
+      <div class="autosave"><span class="autosave-dot"></span><span id="autosaveText">Saved on this device</span></div>
+    </section>
+
+    <div class="sidebar-bottom">
+      <div class="lib-mini">
+        <span class="lib-mini-icon"><svg class="icon"><use href="#i-book"/></svg></span>
+        <div>
+          <strong id="sidebarDocCount">0 sources</strong>
+          <span>in your career library</span>
+        </div>
+      </div>
+      <button class="btn sidebar-btn" id="sidebarAddBtn" type="button">
+        <svg class="icon"><use href="#i-plus"/></svg> Add a source
+      </button>
+      <p class="privacy-note"><svg class="icon"><use href="#i-lock"/></svg> Your profile and chats stay in this browser. Library sources are saved to your account.</p>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="chat">
+    <header class="topbar">
+      <button class="icon-btn only-mobile-nav" id="menuBtn" type="button" aria-label="Open profile panel">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+      <div class="topbar-title">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="topbarTitle">Career guide</span>
+        <span class="topbar-sub" id="topbarSub">Grounded in your library</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-quiet only-mobile-lib" id="libraryBtn" type="button">
+          <svg class="icon"><use href="#i-book"/></svg> Library
+        </button>
+        <button class="btn btn-quiet" id="newChatBtn" type="button">
+          <svg class="icon"><use href="#i-plus"/></svg> New chat
+        </button>
+      </div>
+    </header>
+
+    <div class="setup-banner" id="setupBanner" role="status" hidden>
+      <span class="setup-icon"><svg class="icon"><use href="#i-key"/></svg></span>
+      <div class="setup-text">
+        <strong>The AI model is not connected yet.</strong>
+        <span>Add a real <code id="setupKeyName">GEMINI_API_KEY</code> to <code>.env</code>, restart the server, then check again.</span>
+      </div>
+      <button class="btn btn-dark small" id="recheckBtn" type="button">Check again</button>
+    </div>
+
+    <nav class="mode-bar" aria-label="Career tools">
+      <div class="mode-bar-inner">
+        <div class="mode-tabs" role="tablist" aria-label="Choose a tool">
+          <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="chat">
+            <svg class="icon"><use href="#i-compass"/></svg><span>Career chat</span>
+          </button>
+          <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="interview">
+            <svg class="icon"><use href="#i-message"/></svg><span>Mock interview</span>
+          </button>
+          <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="resume">
+            <svg class="icon"><use href="#i-file"/></svg><span>Resume review</span>
+          </button>
+        </div>
+        <span class="mode-note">Practice · score · improve</span>
+      </div>
+    </nav>
+
+    <section class="chat-scroll" id="chatScroll" aria-label="Conversation">
+      <div class="empty-state" id="emptyState">
+        <div class="hero-wrap">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Your career copilot</span>
+          <h1>Your next step,<br><em>mapped out.</em></h1>
+          <p class="hero-copy">Clear, practical answers for internships, skills, CVs and first jobs — grounded in your own career library.</p>
+        </div>
+
+        <div class="starters-head"><span>Start with a question</span><span class="starters-rule"></span></div>
+        <div class="starters" id="starters">
+          <button class="starter-card" type="button" data-prompt="I’m not sure which career path fits me. Help me compare two or three options that could fit my profile, and tell me what to test first.">
+            <span class="starter-icon coral"><svg class="icon"><use href="#i-compass"/></svg></span>
+            <span class="starter-body"><strong>Find my direction</strong><span>I’m not sure which career path fits me. Help me compare options and pick what to test first.</span></span>
+            <span class="starter-arrow"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span>
+          </button>
+          <button class="starter-card" type="button" data-open-mode="resume">
+            <span class="starter-icon mint"><svg class="icon"><use href="#i-file"/></svg></span>
+            <span class="starter-body"><strong>Review my resume</strong><span>Check your resume against a role and get an ATS score with fixes.</span></span>
+            <span class="starter-arrow"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span>
+          </button>
+          <button class="starter-card" type="button" data-prompt="Build me a practical 90-day learning and portfolio plan for my target role. Keep it to about 6–8 hours a week.">
+            <span class="starter-icon butter"><svg class="icon"><use href="#i-map"/></svg></span>
+            <span class="starter-body"><strong>Build a 90-day plan</strong><span>Turn my target role into a weekly learning and portfolio plan I can follow.</span></span>
+            <span class="starter-arrow"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span>
+          </button>
+          <button class="starter-card" type="button" data-open-mode="interview">
+            <span class="starter-icon lilac"><svg class="icon"><use href="#i-message"/></svg></span>
+            <span class="starter-body"><strong>Practice an interview</strong><span>Try a role-specific mock interview with adaptive questions and scores.</span></span>
+            <span class="starter-arrow"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+    </section>
+
+    <footer class="composer-wrap" id="composerWrap">
+      <form class="composer" id="composer">
+        <textarea id="promptInput" rows="1" maxlength="4000" placeholder="Ask about careers, internships, skills…" aria-label="Message the career guide"></textarea>
+        <button class="send-btn" id="sendBtn" type="submit" aria-label="Send message">
+          <svg class="icon"><use href="#i-arrow-up"/></svg>
+        </button>
+      </form>
+      <div class="composer-meta">
+        <span id="groundingHint">Searching your career library</span>
+        <span>Enter to send · Shift + Enter for a new line</span>
+      </div>
+    </footer>
+
+    <section class="mode-view" id="interviewView" aria-label="Mock interview" hidden>
+      <div class="coach-intro" id="interviewSetup">
+        <div class="coach-hero smart-interview-hero">
+          <div class="recorder-logo" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="recorder-svg" focusable="false">
+              <defs>
+                <radialGradient id="recGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#a3e635" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#a3e635" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="54" fill="url(#recGlow)" class="recorder-glow"/>
+              <circle cx="60" cy="60" r="34" fill="#4f46e5" stroke="#a3e635" stroke-width="3"/>
+              <rect x="52" y="38" width="16" height="30" rx="8" fill="#a3e635" class="recorder-mic"/>
+              <path d="M46 62 a14 14 0 0 0 28 0" fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round" class="recorder-arc"/>
+              <line x1="60" y1="76" x2="60" y2="86" stroke="#a3e635" stroke-width="3" stroke-linecap="round"/>
+              <line x1="52" y1="86" x2="68" y2="86" stroke="#a3e635" stroke-width="3" stroke-linecap="round"/>
+              <g class="recorder-waves">
+                <path d="M28 60 q-6 -10 0 -20" fill="none" stroke="#ff6b6b" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M22 60 q-9 -16 0 -32" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <path d="M92 60 q6 -10 0 -20" fill="none" stroke="#ff6b6b" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M98 60 q9 -16 0 -32" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              </g>
+            </svg>
+          </div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Smart interview</span>
+          <h1>Speak with the <em>AI interviewer.</em></h1>
+          <p>The AI speaks each question out loud. You answer by speaking. No typing needed.</p>
+          <p class="smart-interview-link"><a href="/">← Back to CareerCompass</a></p>
+        </div>
+        <div class="coach-grid">
+          <form class="coach-card" id="interviewForm" novalidate>
+            <h2>Set up your interview</h2>
+            <div class="coach-fields two-col">
+              <label class="field">
+                <span>Role or domain</span>
+                <input id="interviewRole" type="text" maxlength="100" placeholder="e.g. Data Analyst" autocomplete="off" required>
+              </label>
+              <label class="field">
+                <span>Company or industry <small>optional</small></span>
+                <input id="interviewCompany" type="text" maxlength="100" placeholder="e.g. Fintech startup" autocomplete="off">
+              </label>
+            </div>
+            <div class="coach-fields two-col">
+              <label class="field">
+                <span>Interview type</span>
+                <select id="interviewType">
+                  <option value="mixed" selected>Mixed (recommended)</option>
+                  <option value="behavioral">Behavioral</option>
+                  <option value="technical">Technical / role skills</option>
+                  <option value="case">Case / problem-solving</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Experience level</span>
+                <select id="interviewLevel">
+                  <option value="internship">Internship</option>
+                  <option value="entry" selected>Entry-level / new graduate</option>
+                  <option value="experienced">Experienced (2+ years)</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Number of questions</span>
+              <select id="interviewCount">
+                <option value="3">3 questions (about 10 minutes)</option>
+                <option value="5" selected>5 questions (about 20 minutes)</option>
+                <option value="7">7 questions (about 30 minutes)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Answer mode</span>
+              <select id="interviewAnswerMode">
+                <option value="voice">Speak (voice) — AI speaks and you reply by speaking</option>
+                <option value="text">Write (text) — type your answers</option>
+              </select>
+              <small class="field-hint">Voice mode works best in Chrome or Edge with microphone access.</small>
+            </label>
+            <p class="form-error" id="interviewError" role="alert" hidden></p>
+            <button class="btn btn-primary coach-submit" id="interviewStartBtn" type="submit">
+              <svg class="icon"><use href="#i-message"/></svg> Start mock interview
+            </button>
+          </form>
+          <aside class="coach-how">
+            <span class="eyebrow muted">How it works</span>
+            <ol class="coach-steps">
+              <li><span>1</span><div><strong>Answer one question</strong><p>Speak or type your answer in your own words. A real example works best.</p></div></li>
+              <li><span>2</span><div><strong>Get scored feedback</strong><p>Each answer gets marks out of 10 for relevance, structure, depth, and communication.</p></div></li>
+              <li><span>3</span><div><strong>Face the next question</strong><p>The coach probes weak spots or raises the difficulty after a strong answer.</p></div></li>
+              <li><span>4</span><div><strong>Review your report</strong><p>See your overall score, strengths, and a practice plan. The full review is also emailed to your account.</p></div></li>
+            </ol>
+            <div class="coach-privacy">
+              <svg class="icon"><use href="#i-lock"/></svg>
+              <p>Your interview progress stays in this browser. Final reports are saved to your account so we can email you the full review.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="coach-stage" id="interviewStage" hidden></div>
+    </section>
+
+    <section class="mode-view" id="resumeView" aria-label="Resume review" hidden>
+      <div class="coach-intro" id="resumeSetup">
+        <div class="coach-hero">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Resume review</span>
+          <h1>Make your resume <em>pass the scan.</em></h1>
+          <p>Check your resume against a role and its requirements. You get an estimated ATS match score, missing keywords, and line-level fixes.</p>
+        </div>
+        <div class="coach-grid">
+          <form class="coach-card" id="resumeForm" novalidate>
+            <h2>Target role and resume</h2>
+            <div class="coach-fields two-col">
+              <label class="field">
+                <span>Role or domain</span>
+                <input id="resumeRole" type="text" maxlength="100" placeholder="e.g. Data Analyst Intern" autocomplete="off" required>
+              </label>
+              <label class="field">
+                <span>Company or industry <small>optional</small></span>
+                <input id="resumeCompany" type="text" maxlength="100" placeholder="e.g. Fintech startup" autocomplete="off">
+              </label>
+            </div>
+            <label class="field">
+              <span>Job description or key requirements <small>recommended for company-specific scoring</small></span>
+              <textarea id="resumeJobDescription" rows="4" maxlength="9000" placeholder="Paste the job description or list the key requirements for the company and role…"></textarea>
+            </label>
+            <div class="resume-input-head">
+              <span class="field-label">Your resume</span>
+              <div class="mini-tabs" role="tablist" aria-label="Resume input type">
+                <button class="mini-tab active" type="button" role="tab" aria-selected="true" data-resume-tab="file">Upload file</button>
+                <button class="mini-tab" type="button" role="tab" aria-selected="false" data-resume-tab="text">Paste text</button>
+              </div>
+            </div>
+            <div id="resumePanelFile">
+              <label class="dropzone resume-drop" id="resumeDropzone" for="resumeFile">
+                <input id="resumeFile" type="file" accept=".pdf,.txt,.md,.markdown" hidden>
+                <span class="drop-icon"><svg class="icon"><use href="#i-upload"/></svg></span>
+                <strong id="resumeFileLabel">Drop your resume here, or <span>browse</span></strong>
+                <small id="resumeFileHint">PDF · TXT · MD · up to 8 MB. We do not save your resume on the server.</small>
+              </label>
+            </div>
+            <div id="resumePanelText" hidden>
+              <label class="field">
+                <span>Resume text</span>
+                <textarea id="resumePaste" rows="8" maxlength="50000" placeholder="Paste your full resume text here…"></textarea>
+              </label>
+            </div>
+            <p class="form-error" id="resumeError" role="alert" hidden></p>
+            <button class="btn btn-primary coach-submit" id="resumeSubmitBtn" type="submit">
+              <svg class="icon"><use href="#i-sparkles"/></svg> Review my resume
+            </button>
+            <p class="coach-footnote">The score is an estimate. It checks keyword match, role relevance, impact, ATS readability, and completeness. It is not an official ATS result.</p>
+          </form>
+          <aside class="coach-how">
+            <span class="eyebrow muted">What you get</span>
+            <ul class="coach-list">
+              <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Estimated ATS score</strong><p>Out of 100, with the weight of each part shown.</p></div></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Missing keywords</strong><p>The skills and terms the role asks for that your resume does not show.</p></div></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Priority fixes</strong><p>What is wrong, why it matters, and what to change.</p></div></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Stronger rewrites</strong><p>Before-and-after examples for weak bullet lines.</p></div></li>
+            </ul>
+            <div class="coach-privacy">
+              <svg class="icon"><use href="#i-lock"/></svg>
+              <p>Your resume is sent for this review only. It is not saved on the server or added to your library.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="coach-stage" id="resumeResult" hidden></div>
+    </section>
+  </main>
+
+  <aside class="library" id="libraryPanel" aria-label="Career library">
+    <div class="library-head">
+      <div>
+        <span class="eyebrow muted">Career library</span>
+        <h2>Your sources <span class="count-badge" id="docCountBadge">0</span></h2>
+      </div>
+      <button class="icon-btn only-mobile-lib" id="closeLibraryBtn" type="button" aria-label="Close library">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <p class="library-desc">The guide searches these sources and cites the passages it uses. Add your own notes, guides, or job descriptions.</p>
+    <button class="btn btn-primary btn-block" id="addSourceBtn" type="button">
+      <svg class="icon"><use href="#i-plus"/></svg> Add a source
+    </button>
+
+    <div class="doc-list" id="docList">
+      <div class="doc-empty">Loading your library…</div>
+    </div>
+
+    <div class="how-card">
+      <span class="how-icon"><svg class="icon"><use href="#i-sparkles"/></svg></span>
+      <div>
+        <strong>Grounded answers</strong>
+        <p>When a source is used, a numbered citation appears under the answer. Click it to see the matching passage.</p>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<div class="modal-backdrop" id="sourceModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sourceModalTitle">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow muted">Grow your library</span>
+        <h2 id="sourceModalTitle">Add a source</h2>
+      </div>
+      <button class="icon-btn" id="closeSourceModalBtn" type="button" aria-label="Close add source window">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Source type">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="file">
+        <svg class="icon"><use href="#i-upload"/></svg> Upload file
+      </button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="text">
+        <svg class="icon"><use href="#i-file"/></svg> Paste text
+      </button>
+    </div>
+    <p class="modal-hint" id="modalHint">Upload a text-based PDF, TXT or MD file, up to 8 MB. Scanned image PDFs will not work.</p>
+
+    <form id="sourceForm" novalidate>
+      <div class="tab-panel" id="panel-file">
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input id="fileInput" type="file" accept=".pdf,.txt,.md,.markdown" hidden>
+          <span class="drop-icon"><svg class="icon"><use href="#i-upload"/></svg></span>
+          <strong id="fileLabel">Drop your file here, or <span>browse</span></strong>
+          <small id="fileHint">PDF · TXT · MD · up to 8 MB</small>
+        </label>
+        <label class="field modal-field">
+          <span>Title <small>optional</small></span>
+          <input id="uploadTitle" type="text" maxlength="160" placeholder="Uses the file name if left empty">
+        </label>
+      </div>
+
+      <div class="tab-panel" id="panel-text" hidden>
+        <label class="field modal-field">
+          <span>Title <small>optional</small></span>
+          <input id="noteTitle" type="text" maxlength="160" placeholder="e.g. Notes from my mentor call">
+        </label>
+        <label class="field modal-field">
+          <span>Text</span>
+          <textarea id="noteContent" rows="8" maxlength="120000" placeholder="Paste a job description, career guide, mentor notes, or anything useful…"></textarea>
+        </label>
+      </div>
+
+      <p class="form-error" id="sourceError" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-quiet" id="cancelSourceModalBtn" type="button">Cancel</button>
+        <button class="btn btn-primary" id="saveSourceBtn" type="submit">
+          <svg class="icon"><use href="#i-plus"/></svg> Add to library
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="citeModal" hidden>
+  <div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="citeTitle">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow muted" id="citeLabel">Source 1</span>
+        <h2 id="citeTitle">Source title</h2>
+      </div>
+      <button class="icon-btn" id="closeCiteModalBtn" type="button" aria-label="Close source passage">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <p class="cite-snippet" id="citeSnippet"></p>
+    <p class="cite-note">This is the passage that best matched your question. The full source is in your career library.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>window.CC_SMART_INTERVIEW = true;</script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

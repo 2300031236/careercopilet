@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+data/kb.json
+data/auth.json
+data/reports.json
+data/*.tmp
+npm-debug.log*
+.DS_Store
